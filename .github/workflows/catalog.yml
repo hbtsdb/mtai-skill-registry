@@ -1,0 +1,25 @@
+name: Build skill catalog
+on:
+  push:
+    branches: [main]
+    paths: ['skills/**', 'scripts/**', '.github/workflows/catalog.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.2
+      - run: python scripts/build.py
+      - run: |
+          git add dist/skills.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update public skill catalog"
+          git push
