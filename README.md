@@ -1,6 +1,6 @@
-# MT-AI Skill Registry
+# MTAI Skill Registry
 
-MT-AI 画布的公开文本技能目录。画布读取 [dist/skills.json](dist/skills.json)，默认每 24 小时检查更新，也可在技能广场手动同步。仓库不接收个人资料、密钥、闭源内容或可执行脚本。
+MTAI 画布的公开文本技能目录。画布读取 [dist/skills.json](dist/skills.json)，默认每 24 小时检查更新，也可在技能广场手动同步。仓库不接收个人资料、密钥、闭源内容或可执行脚本。
 
 ## 添加技能
 

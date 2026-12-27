@@ -3,7 +3,7 @@ id: visual-prompt
 name: 画面提示词润色
 description: 补足构图、光线和质感，保留原有主体与风格。
 category: 图像创作
-author: MT-AI
+author: MTAI
 version: "1.0.0"
 license: CC0-1.0
 ---

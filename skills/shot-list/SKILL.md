@@ -3,7 +3,7 @@ id: shot-list
 name: 三镜头分镜
 description: 把一个场景拆成开场、动作和收尾三个连续镜头。
 category: 影视创作
-author: MT-AI
+author: MTAI
 version: "1.0.0"
 license: CC0-1.0
 ---
