@@ -31,6 +31,26 @@ def build():
             raise ValueError(f"{path}: empty body")
         if path.with_name("cover.webp").is_file():
             item["cover"] = f"skills/{slug}/cover.webp"
+        files = []
+        paths = set()
+        for doc in sorted(path.parent.rglob("*")):
+            if doc == path or doc.suffix.lower() not in (".md", ".markdown"):
+                continue
+            relative = doc.relative_to(path.parent)
+            if any(part.startswith(".") or part == "__MACOSX" for part in relative.parts):
+                continue
+            name = relative.as_posix()
+            if doc.is_symlink() or not doc.is_file() or doc.name.lower() == "skill.md" or re.search(r"[\\:\x00-\x1f]", name):
+                raise ValueError(f"{doc}: invalid reference path")
+            if name.lower() in paths:
+                raise ValueError(f"{doc}: duplicate reference path")
+            paths.add(name.lower())
+            body = doc.read_text(encoding="utf-8-sig")
+            if "\0" in body:
+                raise ValueError(f"{doc}: invalid text")
+            files.append({"path": name, "body": body})
+        if files:
+            item["files"] = files
         skills.append(item)
     Path("dist").mkdir(exist_ok=True)
     Path("dist/skills.json").write_text(json.dumps(skills, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
