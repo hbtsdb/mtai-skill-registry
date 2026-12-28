@@ -10,10 +10,17 @@ def build():
     skills = []
     for path in sorted(Path("skills").glob("*/SKILL.md")):
         raw = path.read_text(encoding="utf-8-sig")
-        match = re.fullmatch(r"---\n(.*?)\n---\n(.+)", raw, re.S)
+        match = re.fullmatch(r"---\n(.*?)\n---(?:\n|$)(.*)", raw, re.S)
         if not match:
-            raise ValueError(f"{path}: missing YAML front matter or body")
+            raise ValueError(f"{path}: missing YAML front matter")
         metadata = yaml.safe_load(match[1])
+        if not isinstance(metadata, dict):
+            raise ValueError(f"{path}: expected YAML mapping")
+        published = metadata.get("published", False)
+        if not isinstance(published, bool):
+            raise ValueError(f"{path}: published must be a boolean (true or false)")
+        if not published:
+            continue
         item = {}
         for key in ("id", "name", "description", "category", "version", "author", "license", "source"):
             value = metadata.get(key, "")
