@@ -21,7 +21,12 @@ def build():
             raise ValueError(f"{path}: published must be a boolean (true or false)")
         if not published:
             continue
+        featured = metadata.get("featured", False)
+        if not isinstance(featured, bool):
+            raise ValueError(f"{path}: featured must be a boolean (true or false)")
         item = {}
+        if featured:
+            item["featured"] = True
         for key in ("id", "name", "description", "category", "version", "author", "license", "source"):
             value = metadata.get(key, "")
             if not isinstance(value, str) or (not value.strip() and key != "source"):
