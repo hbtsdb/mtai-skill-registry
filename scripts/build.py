@@ -24,6 +24,9 @@ def build():
         featured = metadata.get("featured", False)
         if not isinstance(featured, bool):
             raise ValueError(f"{path}: featured must be a boolean (true or false)")
+        priority = metadata.get("sort", 0)
+        if type(priority) is not int:
+            raise ValueError(f"{path}: sort must be an integer")
         item = {}
         if featured:
             item["featured"] = True
@@ -63,7 +66,10 @@ def build():
             files.append({"path": name, "body": body})
         if files:
             item["files"] = files
-        skills.append(item)
+        skills.append((featured, priority, item))
+    # Stable ties preserve the directory order from the initial scan.
+    skills.sort(key=lambda entry: entry[:2], reverse=True)
+    skills = [item for _, _, item in skills]
     Path("dist").mkdir(exist_ok=True)
     Path("dist/skills.json").write_text(json.dumps(skills, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
